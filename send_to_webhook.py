@@ -7,7 +7,7 @@ import json
 import os
 import sys
 from datetime import datetime, timedelta
-from urllib.request import urlopen, Request
+from urllib.request import Request, urlopen
 
 from dotenv import load_dotenv
 
@@ -17,9 +17,18 @@ load_dotenv()
 def main():
     parser = argparse.ArgumentParser(description="Send call history to webhook")
     parser.add_argument("--csv", default="calls.csv", help="Path to calls CSV (default: calls.csv)")
-    parser.add_argument("--weeks", type=int, default=None, help="Only send calls from the last N weeks (default: all)")
+    parser.add_argument(
+        "--weeks",
+        type=int,
+        default=None,
+        help="Only send calls from the last N weeks (default: all)",
+    )
     parser.add_argument("--webhook-url", help="Webhook URL (or set WEBHOOK_URL env var)")
-    parser.add_argument("--dry-run", action="store_true", help="Print what would be sent without sending")
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print what would be sent without sending",
+    )
     args = parser.parse_args()
 
     webhook_url = args.webhook_url or os.environ.get("WEBHOOK_URL", "")
@@ -64,6 +73,10 @@ def main():
             print(f"  ... and {len(calls) - 10} more")
         return
 
+    if not webhook_url.lower().startswith("https://"):
+        print("Error: webhook URL must use HTTPS", file=sys.stderr)
+        sys.exit(1)
+
     payload = json.dumps({"calls": calls}).encode()
     req = Request(
         webhook_url,
@@ -72,11 +85,15 @@ def main():
         method="POST",
     )
 
-    with urlopen(req) as resp:
-        print(f"Response: {resp.status} {resp.reason}")
-        body = resp.read().decode()
-        if body:
-            print(body)
+    try:
+        with urlopen(req, timeout=10) as resp:
+            print(f"Response: {resp.status} {resp.reason}")
+            body = resp.read().decode()
+            if body:
+                print(body)
+    except Exception as e:
+        print(f"Webhook request failed: {e}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

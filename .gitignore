@@ -12,3 +12,31 @@ wheels/
 # Secrets and output
 .env
 *.csv
+0-Exportes/
+
+# AI tools and agents configuration
+.agents/
+.claude/
+.cursor/
+.gemini/
+.kiro/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+# Note: MEMORY.md is kept tracked as per session-manager
+
+# Local UI/execution outputs
+mock_calls.html
+mock_messages.html
+generate_mocks.py
+patch_colors.py
+calls.html
+messages.html
+*.sqlite
+*.db
+*.sqlite-wal
+*.sqlite-shm
+uv.lock
+
+# Debug databases - never commit
+app_debug.sqlite

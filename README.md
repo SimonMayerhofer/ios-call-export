@@ -1,124 +1,210 @@
-# ios-call-export
+# 📱 iOS Call Exporter
 
-Export iPhone call history from an encrypted local backup to CSV. Includes contact name resolution, FaceTime, and third-party app calls (WhatsApp, Teams, etc.).
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.14%2B-blue.svg" alt="Python Version">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License">
+  <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-orange.svg" alt="Platforms">
+  <img src="https://img.shields.io/badge/Data-Privacy%20First-success.svg" alt="Privacy First">
+</p>
 
-## Prerequisites
+[🇮🇹 Leggi in Italiano](README.it.md) | [🇬🇧 English](README.md)
 
-- macOS (or Windows/Linux with an iTunes backup)
-- Python 3.14+
-- [uv](https://docs.astral.sh/uv/)
-- An **encrypted** local iPhone backup (call history is only included in encrypted backups)
+**Export your entire iPhone call history directly from your local backups to a beautifully formatted Excel/CSV file.** 
 
-## Creating an encrypted backup
+Whether you need to archive your calls for billing purposes, legal requirements, or personal analytics, **iOS Call Exporter** is the most comprehensive, privacy-respecting tool available. It works completely offline, decrypting your iTunes/macOS backups on the fly.
 
-1. Connect your iPhone to your Mac
-2. Open **Finder**, select your iPhone in the sidebar
-3. Check **Encrypt local backup** and set a passphrase (remember it!)
-4. Click **Back Up Now** and wait for it to complete
+### 🌟 Why Choose iOS Call Exporter?
+* 🔒 **100% Privacy-First**: Everything runs locally on your machine. Your backup password and call data never leave your computer.
+* 🔍 **Auto Backup Discovery**: No need to manually hunt for backup folders. The app automatically scans default **iTunes/Finder** and **iMazing** backup paths on macOS and Windows, and presents all detected backups sorted by date.
+* 📂 **File Explorer (Backup & Live)**: A built-in graphical file manager that lets you browse inside your encrypted backups OR directly inside a connected iOS device via Wi-Fi/USB to extract any file on the fly.
+* 📞 **VoIP Support**: It doesn't just export carrier calls. It automatically detects and formats calls from **WhatsApp, Microsoft Teams, FaceTime, Telegram**, and more.
+* 📇 **Smart Contact Matching**: Say goodbye to raw phone numbers. The tool parses your iOS address book to seamlessly attach contact names to each call.
+* 📊 **Excel-Ready**: Generates a rich CSV tailored to avoid annoying scientific notation in Microsoft Excel, including clean human-readable call durations and international country prefixes.
+* 📅 **Google Calendar Sync**: Comes with an optional built-in webhook script to sync your call history directly into your Google Calendar.
 
-Backups are stored in `~/Library/Application Support/MobileSync/Backup/`.
+---
 
-## Installation
+### 📸 Demo & Interface
 
-```bash
-git clone <this-repo>
-cd ios-call-export
-uv sync
+#### Modern Desktop App (GUI)
+A sleek, dark-mode-ready interface that automatically detects your iPhone backups. Just type your password and click Export!
+<p align="center">
+  <img src="assets/gui_mockup.png" width="600" alt="iOS Call Exporter GUI Mockup">
+</p>
+
+#### Interactive Web Dashboards
+Beautifully generated offline web pages to browse, filter, and export your calls and messages with built-in Light and Dark themes.
+<p align="center">
+  <img src="assets/calls_dark.png" width="650" alt="Calls Web Dashboard (Dark Mode)">
+</p>
+<p align="center">
+  <img src="assets/messages_light.png" width="650" alt="Messages Web Dashboard (Light Mode)">
+</p>
+
+#### Clean Excel Output
+Beautifully parsed data ready for pivot tables or billing reports.
+<p align="center">
+  <img src="assets/data_mockup.png" width="650" alt="iOS Call Exporter Data Mockup">
+</p>
+
+#### 📄 Exported CSV — What You Get
+Here's a real preview of the exported file opened in Excel. Each row is a call, with all metadata parsed and enriched automatically:
+<p align="center">
+  <img src="assets/csv_export_example.png" width="700" alt="CSV Export Example opened in Excel">
+</p>
+
+<details>
+<summary><strong>🔍 Raw CSV snippet (click to expand)</strong></summary>
+
+```csv
+id;unique_id;start;end;contact_name;phone_number;duration;duration_seconds;direction;call_type;answered;country_code;service_provider;location
+111;78FFE58A-...;2025-10-18 20:38:16;2025-10-18 20:38:45;Maria Rossi;="+393471234567";00:00:29;29;Incoming;Phone;True;IT;com.apple.Telephony;Italia
+98;21F655FA-...;2025-10-20 10:05:22;2025-10-20 10:05:27;;="+393495678901";00:00:05;5;Incoming;Phone;True;IT;com.apple.Telephony;Italia
+45;02EC87D5-...;2025-10-23 17:10:25;2025-10-23 17:10:25;;="+393397654321";00:00:00;0;Missed;Phone;False;IT;com.apple.Telephony;Italia
+120;F9060753-...;2025-10-31 21:45:28;2025-10-31 21:45:51;Francesco Verdi;="+393423456789";00:00:23;23;Outgoing;FaceTime Video;True;;com.apple.FaceTime;Italia
+3008;7E34EFB5-...;2026-05-27 15:56:35;2026-05-27 16:10:45;Anna Colombo;="+393283210456";00:14:09;849;Incoming;WhatsApp;True;;net.whatsapp.WhatsApp;Italia
 ```
 
-## Usage
+> **Note:** Phone numbers are wrapped in `="+39..."` to prevent Excel from mangling them with scientific notation.
 
+</details>
+
+---
+
+### 🚀 Quick Start Guide (For Everyone)
+
+Want to get your call history right now? Follow these simple steps:
+
+#### Step 1: Create an Encrypted Backup
+Apple requires backups to be encrypted to include your private call history.
+1. Connect your iPhone to your Mac/PC with a cable.
+2. Open **Finder** (macOS) or **iTunes/Apple Devices** (Windows) and select your iPhone.
+3. Check the **"Encrypt local backup"** box and set a password (don't forget it!).
+4. Click **"Back Up Now"** and wait for it to finish.
+
+#### Step 2: Download the App
+To run this tool, you need **Python 3.14+** and **uv** (a blazing fast Python manager).
+1. Download this repository.
+2. Open your terminal/command prompt in the downloaded folder.
+3. Run this command to install everything automatically:
+   ```bash
+   uv sync
+   ```
+
+#### Step 3: Export!
+Launch the graphical interface with:
+```bash
+uv run python gui.py
+```
+*The app will automatically find your backup from iTunes/Finder or iMazing. Enter your password, choose where to save the CSV, and you're done!*
+
+> 💡 **Tip:** If you use **iMazing** to manage your iPhone backups, iOS Call Exporter will detect those too — no extra configuration needed.
+
+---
+
+### 💻 Developer Guide (CLI & Automation)
+
+If you prefer the terminal or want to automate the export via cron jobs, you can use the CLI directly.
+
+#### Basic CLI Usage
 ```bash
 uv run python export_calls.py
 ```
+*By default, this script auto-detects the most recent backup from iTunes/Finder or iMazing and outputs `calls.csv`.*
 
-The script auto-detects the most recent backup and outputs `calls.csv`.
+#### 🔍 Automatic Backup Discovery
+Both the GUI and CLI automatically scan the following default paths to find valid iOS backups:
 
-### Options
+| Platform | Source | Path |
+|---|---|---|
+| **macOS** | iTunes / Finder | `~/Library/Application Support/MobileSync/Backup/` |
+| **macOS** | iMazing | `~/Library/Application Support/iMazing/Backups/` |
+| **Windows** | iTunes (legacy) | `%APPDATA%\Apple Computer\MobileSync\Backup\` |
+| **Windows** | Apple Devices | `%USERPROFILE%\Apple\MobileSync\Backup\` |
+| **Windows** | iMazing | `%APPDATA%\iMazing\Backups\` |
 
-```
+Backups are validated by checking for the presence of `Manifest.db` and automatically sorted by modification date (most recent first).
+
+> If your backup is stored in a non-standard location, you can always specify it manually with `--backup-dir` or by clicking "Sfoglia..." (Browse) in the GUI.
+
+#### Advanced Options
+```text
 --backup-dir PATH    Path to a specific backup directory
 --output, -o PATH    Output CSV path (default: calls.csv)
---passphrase TEXT    Backup encryption passphrase
+--passphrase TEXT    Backup encryption passphrase (bypasses prompts)
+--excel              Format CSV specifically for Excel (semicolon separator)
 ```
 
-### Passphrase configuration
+#### Passphrase Automation (`.env` or Keychain)
+You can inject the passphrase silently for automated tasks:
+1. `BACKUP_PASSPHRASE` in a `.env` file.
+2. `OP_BACKUP_REF` in a `.env` file (1Password CLI reference).
+3. **macOS Keychain**:
+   ```bash
+   security add-generic-password -a "$USER" -s "ios-backup-passphrase" -w
+   ```
 
-Copy the example env file and configure your passphrase:
-
+#### Google Calendar Sync Webhook
+You can automatically push answered calls to a webhook (like n8n, Make, or Zapier) to sync to Google Calendar.
 ```bash
 cp .env.example .env
+# Edit .env and add your WEBHOOK_URL
+uv run python send_to_webhook.py --weeks 4
 ```
 
-Edit `.env` and uncomment one of the options:
+---
 
-- **`BACKUP_PASSPHRASE`** -- set the passphrase directly
-- **`OP_BACKUP_REF`** -- use a [1Password secret reference](https://developer.1password.com/docs/cli/secret-references/) (requires [`op` CLI](https://developer.1password.com/docs/cli/), triggers biometric prompt)
-- **macOS Keychain** -- store the passphrase encrypted in Keychain (works unattended, recommended for cron):
-  ```bash
-  security add-generic-password -a "$USER" -s "ios-backup-passphrase" -w
-  ```
+### 🚫 Excluding Contacts from Reports
 
-The passphrase is resolved in this order:
+You can exclude specific contacts or phone numbers from all exported reports (CSV and HTML). There are **two methods** that work together:
 
-1. `--passphrase` command-line argument
-2. `BACKUP_PASSPHRASE` environment variable (via `.env` or shell)
-3. `OP_BACKUP_REF` environment variable (via `.env` or shell)
-4. macOS Keychain (`ios-backup-passphrase`)
-5. Interactive prompt
+#### Method 1: Text File (Recommended for Bulk Editing)
+Create a plain text file in the `0-Exportes/` folder named `exclusions_<DeviceName>.txt`.  
+Or simply click **"📄 Apri File Esclusioni"** in the GUI — it will create the file for you and open it in your default editor.
 
-## CSV output
+```text
+# Lines starting with # are comments
+# One entry per line
+# Names are matched partially (case-insensitive)
+
+Mario Rossi
+Anna Bianchi
+
+# Phone numbers use the TEL: prefix
+TEL:+393471234567
+TEL:800123456
+```
+
+> 💡 **Tip:** Partial matching is used. Writing `Rossi` will exclude all contacts containing "Rossi" (e.g., "Maria Rossi", "Luca Rossini"). Same for phone numbers — `TEL:347` will match any number containing `347`.
+
+#### Method 2: GUI (Interactive Selection)
+In the **"⚙️ Filtri & Esclusioni"** tab:
+1. Click **"🔄 Carica dal Backup"** to load all contacts from your backup
+2. Use the **search bar** to quickly find contacts
+3. **Single-click** on any row to toggle exclusion on/off
+4. Click **"💾 Salva Esclusioni"** to save
+
+> Both methods are automatically **merged** — entries from the text file and the GUI settings are combined and deduplicated.
+
+See [`0-Exportes/exclusions_example.txt`](0-Exportes/exclusions_example.txt) for a full annotated example.
+
+---
+
+### 📋 Exported CSV Fields
 
 | Column | Description |
 |---|---|
-| `id` | Database primary key |
-| `unique_id` | Stable UUID for the call record |
-| `start` | Call start time (ISO 8601 with timezone) |
-| `end` | Call end time (ISO 8601 with timezone) |
-| `contact_name` | Resolved contact name from AddressBook |
-| `phone_number` | Phone number or email (for FaceTime) |
-| `duration` | Human-readable duration (e.g. `5:08`) |
-| `duration_seconds` | Duration as integer seconds |
+| `start` / `end` | Call times (`YYYY-MM-DD HH:MM:SS`) |
+| `contact_name` | Resolved name from AddressBook |
+| `phone_number` | Raw identifier (phone or email) |
+| `country_prefix` | International code (e.g. `+39`, `+1`) |
+| `duration` | Readable format (`HH:MM:SS`) |
 | `direction` | `Incoming`, `Outgoing`, or `Missed` |
-| `call_type` | `Phone`, `FaceTime Video`, `FaceTime Audio`, or app name (e.g. `Whatsapp`) |
-| `answered` | `True` or `False` |
-| `country_code` | ISO country code (e.g. `DE`) |
-| `service_provider` | Bundle ID of the calling service |
-| `location` | Location string if available |
+| `call_type` | `Phone`, `FaceTime`, `Whatsapp`, `Teams`, etc. |
 
-## How it works
+---
 
-1. Decrypts the encrypted iOS backup using [iphone-backup-decrypt](https://github.com/KnugiHK/iphone_backup_decrypt)
-2. Extracts the `AddressBook.sqlitedb` to build a phone number/email to contact name lookup
-3. Extracts `CallHistory.storedata` and `CallHistoryTemp.storedata`, queries the `ZCALLRECORD` table
-4. Deduplicates records across databases by `ZUNIQUE_ID`
-5. Resolves contact names and call types, writes CSV
-
-## Google Calendar sync
-
-Calls can be synced to Google Calendar via a webhook. A separate workflow receives the call data, deduplicates by `unique_id`, and creates calendar events.
-
-### Setup
-
-1. Set up a webhook-based workflow that creates Google Calendar events from the call data
-2. Add the webhook URL to `.env`:
-   ```
-   WEBHOOK_URL=https://your-instance.com/webhook/your-webhook-path
-   ```
-
-### Sending calls
-
-```bash
-uv run python send_to_webhook.py            # send all answered calls
-uv run python send_to_webhook.py --weeks 4  # only last 4 weeks
-uv run python send_to_webhook.py --dry-run  # preview without sending
-```
-
-Calendar events use the format `Contact Name — Call Type` as title, with direction, type, phone number, and duration in the description. Duplicate calls are skipped automatically using the call's `unique_id` as the Google Calendar event ID.
-
-## Limitations
-
-- Call history only goes back as far as iOS retains it (typically ~1 year, varies)
-- Contact names are resolved from the AddressBook at backup time; deleted contacts won't have names unless the database's `ZNAME` field was populated
-- Group FaceTime calls have no phone number or contact name — iOS stores participants in a separate relationship table, not in the main call record
-- The backup must be encrypted (Apple excludes call history from unencrypted backups)
+### ⚠️ Limitations
+- iOS only keeps about ~1,000 recent calls or roughly 1 year of history on the device. Older calls are permanently purged by the system.
+- If a contact was deleted before the backup was taken, their name cannot be resolved.
+- **You MUST enable Encrypted Backups.** Apple completely strips call history from unencrypted backups for privacy reasons.
